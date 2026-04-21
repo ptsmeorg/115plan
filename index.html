@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <base target="_top">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    /* 設計師美感 CSS 設定 */
+    body {
+      font-family: 'Noto Sans TC', sans-serif;
+      background-color: #f4f7f6;
+      color: #333;
+      margin: 0;
+      padding: 40px 20px;
+      display: flex;
+      justify-content: center;
+    }
+    .form-container {
+      background: #ffffff;
+      max-width: 600px;
+      width: 100%;
+      padding: 40px;
+      border-radius: 12px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+    }
+    .header {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+    .header h1 {
+      color: #2c3e50;
+      font-size: 24px;
+      margin-bottom: 10px;
+    }
+    .header p {
+      color: #7f8c8d;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+    .form-group {
+      margin-bottom: 20px;
+    }
+    label {
+      display: block;
+      font-weight: 500;
+      margin-bottom: 8px;
+      color: #34495e;
+    }
+    input[type="text"], input[type="email"], input[type="tel"] {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+      box-sizing: border-box;
+      font-size: 15px;
+      transition: border-color 0.3s;
+    }
+    input[type="text"]:focus, input[type="email"]:focus, input[type="tel"]:focus {
+      border-color: #3498db;
+      outline: none;
+    }
+    .checkbox-group {
+      background: #f9fbfb;
+      padding: 15px;
+      border-radius: 6px;
+      border: 1px solid #eee;
+    }
+    .checkbox-item {
+      display: flex;
+      align-items: flex-start;
+      margin-bottom: 12px;
+    }
+    .checkbox-item input[type="checkbox"] {
+      margin-top: 4px;
+      margin-right: 10px;
+    }
+    .checkbox-item span {
+      font-size: 14px;
+      color: #555;
+      line-height: 1.5;
+    }
+    .submit-btn {
+      width: 100%;
+      background-color: #27ae60;
+      color: white;
+      border: none;
+      padding: 14px;
+      font-size: 16px;
+      font-weight: 700;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background-color 0.3s;
+      margin-top: 10px;
+    }
+    .submit-btn:hover {
+      background-color: #2ecc71;
+    }
+    #message {
+      margin-top: 20px;
+      text-align: center;
+      font-weight: 500;
+      padding: 10px;
+      border-radius: 4px;
+      display: none;
+    }
+    .success { background-color: #d4edda; color: #155724; }
+    .error { background-color: #f8d7da; color: #721c24; }
+  </style>
+</head>
+<body>
+
+  <div class="form-container">
+    <div class="header">
+      <h1>AI 智匯．屏東永續</h1>
+      <p>企業數位與綠色轉型實務系列活動報名表<br>地點：同合農科商務會館</p>
+    </div>
+
+    <form id="regForm" onsubmit="handleFormSubmit(event)">
+      <div class="form-group">
+        <label for="name">姓名 *</label>
+        <input type="text" id="name" name="name" required>
+      </div>
+      
+      <div class="form-group">
+        <label for="company">公司名稱 *</label>
+        <input type="text" id="company" name="company" required>
+      </div>
+
+      <div class="form-group">
+        <label for="title">職稱 *</label>
+        <input type="text" id="title" name="title" required>
+      </div>
+
+      <div class="form-group">
+        <label for="phone">聯絡電話 *</label>
+        <input type="tel" id="phone" name="phone" required>
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email *</label>
+        <input type="email" id="email" name="email" required>
+      </div>
+
+      <div class="form-group">
+        <label>報名場次 (可複選) *</label>
+        <div class="checkbox-group">
+          <label class="checkbox-item"><input type="checkbox" name="session" value="5/12 【淨零碳排】讓地方走得長遠"><span>5/12 (二) 【淨零碳排】讓地方走得長遠：永續運營與跨聚落協作</span></label>
+          <label class="checkbox-item"><input type="checkbox" name="session" value="6/17(上) 【數位轉型】職能導向招募實務"><span>6/17 (三) 上午 【數位轉型】職能導向招募實務與 AI 加速技巧</span></label>
+          <label class="checkbox-item"><input type="checkbox" name="session" value="6/17(下) 【數位轉型】告別瑣事"><span>6/17 (三) 下午 【數位轉型】告別瑣事：AI 工作減法術</span></label>
+          <label class="checkbox-item"><input type="checkbox" name="session" value="7/14 【數位轉型】AI 工具實踐"><span>7/14 (二) 【數位轉型】AI 工具實踐：提升企業競爭力</span></label>
+          <label class="checkbox-item"><input type="checkbox" name="session" value="8/11(上) 【AI 論壇】智創未來"><span>8/11 (二) 上午 【AI 論壇】智創未來：中小企業如何運用 AI 賦能與效率飛躍</span></label>
+          <label class="checkbox-item"><input type="checkbox" name="session" value="8/11(下) 【AI 論壇】從 AI 計畫提案"><span>8/11 (二) 下午 【AI 論壇】從 AI 計畫提案到企業部門導入藍圖</span></label>
+        </div>
+      </div>
+
+      <button type="submit" class="submit-btn" id="submitBtn">確認送出</button>
+      <div id="message"></div>
+    </form>
+  </div>
+
+  <script>
+    function handleFormSubmit(event) {
+      event.preventDefault(); // 防止網頁重新整理
+      
+      const btn = document.getElementById('submitBtn');
+      const msgDiv = document.getElementById('message');
+      btn.innerText = "資料傳送中...";
+      btn.disabled = true;
+
+      // 收集表單資料
+      const form = document.getElementById('regForm');
+      const formData = new FormData(form);
+      
+      // 處理複選框 (將多個選項合併成字串)
+      const selectedSessions = formData.getAll('session');
+      if(selectedSessions.length === 0) {
+        alert("請至少選擇一個報名場次！");
+        btn.innerText = "確認送出";
+        btn.disabled = false;
+        return;
+      }
+
+      const dataObj = {
+        name: formData.get('name'),
+        company: formData.get('company'),
+        title: formData.get('title'),
+        phone: formData.get('phone'),
+        email: formData.get('email'),
+        sessions: selectedSessions.join(", ")
+      };
+
+      // 呼叫 GAS 後端函式
+      google.script.run
+        .withSuccessHandler(function(response) {
+          msgDiv.style.display = "block";
+          if(response.success) {
+            msgDiv.className = "success";
+            msgDiv.innerText = response.message;
+            form.reset(); // 清空表單
+          } else {
+            msgDiv.className = "error";
+            msgDiv.innerText = response.message;
+          }
+          btn.innerText = "確認送出";
+          btn.disabled = false;
+        })
+        .withFailureHandler(function(error) {
+          msgDiv.style.display = "block";
+          msgDiv.className = "error";
+          msgDiv.innerText = "系統連線錯誤，請稍後再試。";
+          btn.innerText = "確認送出";
+          btn.disabled = false;
+        })
+        .processForm(dataObj);
+    }
+  </script>
+</body>
+</html>
